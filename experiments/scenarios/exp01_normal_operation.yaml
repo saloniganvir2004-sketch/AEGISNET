@@ -1,0 +1,15 @@
+scenario_id: exp01_normal_operation
+name: "Experiment 1: Normal Network Operation"
+description: "Establish baseline connectivity, latency, throughput, and routing metric comparison under nominal load."
+mode: simulation
+topology_preset: mesh_core
+routing_metric: congestion_aware
+auto_recover: true
+seed: 42
+steps:
+  - step: 1
+    action: steady
+  - step: 2
+    action: steady
+  - step: 3
+    action: steady

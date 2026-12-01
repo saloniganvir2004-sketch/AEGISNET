@@ -1,0 +1,17 @@
+scenario_id: exp02_single_link_failure
+name: "Experiment 2: Single-Link Failure"
+description: "Inject failure on core link l_r1_r2, observe pre-recovery impact, and validate autonomous rerouting."
+mode: simulation
+topology_preset: mesh_core
+routing_metric: congestion_aware
+auto_recover: true
+seed: 42
+steps:
+  - step: 1
+    action: fail_link
+    target: l_r1_r2
+  - step: 2
+    action: steady
+  - step: 3
+    action: restore_link
+    target: l_r1_r2

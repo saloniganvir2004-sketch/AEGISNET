@@ -1,0 +1,23 @@
+scenario_id: exp07_autonomous_recovery
+name: "Experiment 7: Autonomous Route Recovery & Digital Twin Validation"
+description: "Compare candidate recovery strategies inside the Network Digital Twin before applying autonomous recovery."
+mode: digital_twin
+topology_preset: enterprise_wan
+routing_metric: congestion_aware
+auto_recover: true
+seed: 42
+parameters:
+  twin_faults:
+    - failure_type: link_down
+      target_id: w_use_euc
+    - failure_type: congestion
+      target_id: w_dc1_dc2
+      injected_load_mbps: 1400.0
+      extra_latency_ms: 30.0
+      extra_loss_pct: 2.5
+steps:
+  - step: 1
+    action: fail_link
+    target: w_use_euc
+  - step: 2
+    action: restore_all

@@ -1,0 +1,15 @@
+scenario_id: exp09_anomaly_detection
+name: "Experiment 9: Predictive Fault & Anomaly Detection Evaluation"
+description: "Train Isolation Forest (normal-only) and supervised RandomForest fault classifier on simulator telemetry and report FPR, FNR, F1, and ROC-AUC."
+mode: anomaly_detection
+topology_preset: mesh_core
+routing_metric: congestion_aware
+auto_recover: true
+seed: 42
+parameters:
+  n_normal: 180
+  n_faulty: 120
+  contamination: 0.08
+steps:
+  - step: 1
+    action: steady

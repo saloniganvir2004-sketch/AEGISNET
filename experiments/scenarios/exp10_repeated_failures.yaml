@@ -1,0 +1,38 @@
+scenario_id: exp10_repeated_failures
+name: "Experiment 10: Network Recovery Under Repeated Failure Conditions"
+description: "Inject sequential and overlapping link/node faults across 10 steps to measure MTTR, MTBF, and recovery success rate."
+mode: simulation
+topology_preset: mesh_core
+routing_metric: congestion_aware
+auto_recover: true
+seed: 42
+steps:
+  - step: 1
+    action: fail_link
+    target: l_r1_r2
+  - step: 2
+    action: restore_link
+    target: l_r1_r2
+  - step: 3
+    action: fail_link
+    target: l_r2_r4
+  - step: 4
+    action: fail_node
+    target: r3
+  - step: 5
+    action: restore_node
+    target: r3
+  - step: 6
+    action: inject_congestion
+    target: l_r1_r3
+    load_mbps: 900.0
+    extra_latency_ms: 28.0
+    extra_loss_pct: 3.5
+  - step: 7
+    action: restore_all
+  - step: 8
+    action: fail_link
+    target: l_sw1_r1
+  - step: 9
+    action: restore_link
+    target: l_sw1_r1

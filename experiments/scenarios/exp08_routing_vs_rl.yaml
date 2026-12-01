@@ -1,0 +1,14 @@
+scenario_id: exp08_routing_vs_rl
+name: "Experiment 8: Conventional Routing vs Intelligent RL Routing"
+description: "Train a PPO reinforcement-learning agent on NetworkRoutingEnv and benchmark against Shortest-Hop, Lowest-Latency, and Congestion-Aware baselines."
+mode: rl_benchmark
+topology_preset: mesh_core
+routing_metric: congestion_aware
+auto_recover: true
+seed: 42
+parameters:
+  total_timesteps: 8192
+  n_eval_episodes: 20
+steps:
+  - step: 1
+    action: steady

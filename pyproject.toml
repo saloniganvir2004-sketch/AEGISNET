@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aegisnet"
+version = "0.2.0"
+description = "Autonomous Network Resilience and Intelligence Platform"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+keywords = [
+    "networking",
+    "sdn",
+    "network-resilience",
+    "digital-twin",
+    "autonomous-recovery",
+    "anomaly-detection",
+    "reinforcement-learning",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Networking",
+]
+dependencies = [
+    "networkx==3.7",
+    "numpy==2.5.5",
+    "scipy==1.18.1",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.3",
+    "pyyaml==6.0.4",
+    "fastapi==0.165.0",
+    "uvicorn[standard]==0.55.0",
+    "sqlalchemy==2.1.9",
+    "alembic==1.20.1",
+    "prometheus-client==0.26.0",
+    "httpx==0.29.0",
+    "scikit-learn==1.9.1",
+    "gymnasium==1.4.0",
+    "stable-baselines3==2.9.2",
+    "torch==2.15.0",
+    "streamlit==1.67.0",
+    "plotly==7.2.0",
+    "pandas==3.1.2",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg2-binary==2.9.13"]
+dev = [
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.6",
+    "mypy==2.4.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-ra -q"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests", "dashboard", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+mypy_path = "src"

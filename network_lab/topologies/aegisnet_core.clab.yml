@@ -1,0 +1,94 @@
+name: aegisnet-core-mesh
+topology:
+  nodes:
+    r1:
+      kind: linux
+      image: quay.io/frrouting/frr:10.2.1
+      binds:
+        - ../configs/frr/daemons:/etc/frr/daemons
+        - ../configs/frr/r1_frr.conf:/etc/frr/frr.conf
+      labels:
+        aegisnet.role: router
+        aegisnet.ip: 10.0.1.1/24
+        aegisnet.zone: core-north
+    r2:
+      kind: linux
+      image: quay.io/frrouting/frr:10.2.1
+      binds:
+        - ../configs/frr/daemons:/etc/frr/daemons
+        - ../configs/frr/r2_frr.conf:/etc/frr/frr.conf
+      labels:
+        aegisnet.role: router
+        aegisnet.ip: 10.0.2.1/24
+        aegisnet.zone: core-east
+    r3:
+      kind: linux
+      image: quay.io/frrouting/frr:10.2.1
+      binds:
+        - ../configs/frr/daemons:/etc/frr/daemons
+      labels:
+        aegisnet.role: router
+        aegisnet.ip: 10.0.3.1/24
+        aegisnet.zone: core-south
+    r4:
+      kind: linux
+      image: quay.io/frrouting/frr:10.2.1
+      binds:
+        - ../configs/frr/daemons:/etc/frr/daemons
+      labels:
+        aegisnet.role: router
+        aegisnet.ip: 10.0.4.1/24
+        aegisnet.zone: core-west
+    sw1:
+      kind: linux
+      image: alpine:3.20
+      labels:
+        aegisnet.role: switch
+        aegisnet.ip: 10.10.1.1/24
+        aegisnet.zone: access-west
+    sw2:
+      kind: linux
+      image: alpine:3.20
+      labels:
+        aegisnet.role: switch
+        aegisnet.ip: 10.10.2.1/24
+        aegisnet.zone: access-east
+    ep1:
+      kind: linux
+      image: alpine:3.20
+      labels:
+        aegisnet.role: endpoint
+        aegisnet.ip: 10.20.1.10/24
+        aegisnet.zone: access-west
+    ep2:
+      kind: linux
+      image: alpine:3.20
+      labels:
+        aegisnet.role: endpoint
+        aegisnet.ip: 10.20.2.10/24
+        aegisnet.zone: access-east
+  links:
+    - endpoints: ["r1:eth1", "r2:eth1"]
+      vars: {link_id: l_r1_r2, bandwidth_mbps: 1000.0, base_latency_ms: 4.0}
+    - endpoints: ["r1:eth2", "r3:eth1"]
+      vars: {link_id: l_r1_r3, bandwidth_mbps: 1000.0, base_latency_ms: 5.0}
+    - endpoints: ["r1:eth3", "r4:eth1"]
+      vars: {link_id: l_r1_r4, bandwidth_mbps: 800.0, base_latency_ms: 9.0}
+    - endpoints: ["r2:eth2", "r4:eth2"]
+      vars: {link_id: l_r2_r4, bandwidth_mbps: 1000.0, base_latency_ms: 4.5}
+    - endpoints: ["r2:eth3", "r3:eth2"]
+      vars: {link_id: l_r2_r3, bandwidth_mbps: 800.0, base_latency_ms: 8.5}
+    - endpoints: ["r3:eth3", "r4:eth3"]
+      vars: {link_id: l_r3_r4, bandwidth_mbps: 1000.0, base_latency_ms: 5.5}
+    - endpoints: ["sw1:eth1", "r1:eth4"]
+      vars: {link_id: l_sw1_r1, bandwidth_mbps: 1000.0, base_latency_ms: 2.0}
+    - endpoints: ["sw1:eth2", "r3:eth4"]
+      vars: {link_id: l_sw1_r3, bandwidth_mbps: 1000.0, base_latency_ms: 2.5}
+    - endpoints: ["sw2:eth1", "r2:eth4"]
+      vars: {link_id: l_sw2_r2, bandwidth_mbps: 1000.0, base_latency_ms: 2.0}
+    - endpoints: ["sw2:eth2", "r4:eth4"]
+      vars: {link_id: l_sw2_r4, bandwidth_mbps: 1000.0, base_latency_ms: 2.5}
+    - endpoints: ["ep1:eth1", "sw1:eth3"]
+      vars: {link_id: l_ep1_sw1, bandwidth_mbps: 1000.0, base_latency_ms: 1.0}
+    - endpoints: ["ep2:eth1", "sw2:eth3"]
+      vars: {link_id: l_ep2_sw2, bandwidth_mbps: 1000.0, base_latency_ms: 1.0}

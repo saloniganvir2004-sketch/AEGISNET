@@ -1,0 +1,5 @@
+-r base.txt
+scikit-learn==1.9.1
+gymnasium==1.4.0
+stable-baselines3==2.9.2
+torch==2.15.0

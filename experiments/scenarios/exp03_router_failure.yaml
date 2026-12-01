@@ -1,0 +1,17 @@
+scenario_id: exp03_router_failure
+name: "Experiment 3: Core Router Failure"
+description: "Inject node outage on core router r2, cascading across incident links, and measure autonomous failover."
+mode: simulation
+topology_preset: mesh_core
+routing_metric: congestion_aware
+auto_recover: true
+seed: 42
+steps:
+  - step: 1
+    action: fail_node
+    target: r2
+  - step: 2
+    action: steady
+  - step: 3
+    action: restore_node
+    target: r2

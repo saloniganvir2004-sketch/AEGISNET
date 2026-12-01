@@ -1,0 +1,16 @@
+scenario_id: exp04_multi_link_failure
+name: "Experiment 4: Multiple Simultaneous Link Failures"
+description: "Fail l_r1_r2 and l_r3_r4 concurrently to test surviving diagonal mesh connectivity and convergence."
+mode: simulation
+topology_preset: mesh_core
+routing_metric: congestion_aware
+auto_recover: true
+seed: 42
+steps:
+  - step: 1
+    action: fail_links
+    targets: [l_r1_r2, l_r3_r4]
+  - step: 2
+    action: steady
+  - step: 3
+    action: restore_all

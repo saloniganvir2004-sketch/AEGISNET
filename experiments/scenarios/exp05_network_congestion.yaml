@@ -1,0 +1,19 @@
+scenario_id: exp05_network_congestion
+name: "Experiment 5: Network Congestion"
+description: "Inject severe congestion (+950 Mbps, +35 ms, +4% loss) on l_r1_r2 and trigger congestion-aware rerouting."
+mode: simulation
+topology_preset: mesh_core
+routing_metric: congestion_aware
+auto_recover: true
+seed: 42
+steps:
+  - step: 1
+    action: inject_congestion
+    target: l_r1_r2
+    load_mbps: 950.0
+    extra_latency_ms: 35.0
+    extra_loss_pct: 4.0
+  - step: 2
+    action: steady
+  - step: 3
+    action: restore_all

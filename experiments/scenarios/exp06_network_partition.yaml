@@ -1,0 +1,14 @@
+scenario_id: exp06_network_partition
+name: "Experiment 6: Network Partition"
+description: "Induce a topological network partition isolating ep1, measure split-brain impact, and validate restoration."
+mode: simulation
+topology_preset: mesh_core
+routing_metric: congestion_aware
+auto_recover: true
+seed: 42
+steps:
+  - step: 1
+    action: inject_partition
+    cut_links: [l_ep1_sw1]
+  - step: 2
+    action: restore_all
