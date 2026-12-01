@@ -7,7 +7,7 @@ from aegisnet.experiments import ExperimentRunner
 
 def test_experiment_runner_lists_all_ten_scenarios() -> None:
     runner = ExperimentRunner(
-        scenarios_dir=Path("/Users/saloniganvir/.gemini/antigravity/scratch/AEGISNET/experiments/scenarios"),
+        scenarios_dir=Path(__file__).resolve().parents[2] / "experiments" / "scenarios",
     )
     scenarios = runner.list_scenarios()
     assert len(scenarios) == 10
@@ -18,7 +18,7 @@ def test_experiment_runner_lists_all_ten_scenarios() -> None:
 
 def test_run_single_link_failure_scenario(tmp_path: Path) -> None:
     runner = ExperimentRunner(
-        scenarios_dir=Path("/Users/saloniganvir/.gemini/antigravity/scratch/AEGISNET/experiments/scenarios"),
+        scenarios_dir=Path(__file__).resolve().parents[2] / "experiments" / "scenarios",
         results_dir=tmp_path / "results",
         models_dir=tmp_path / "models",
     )

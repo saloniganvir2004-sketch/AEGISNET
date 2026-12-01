@@ -358,4 +358,3 @@ def create_app(database_url: str | None = None) -> FastAPI:
         return data
 
     return app
-
