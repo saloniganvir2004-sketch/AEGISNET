@@ -27,9 +27,7 @@ def test_fault_detector_trains_evaluates_and_persists(tmp_path: Path) -> None:
     detector.fit_normal(train_norm)
     detector.fit_supervised(X[train_all], [y_labels[i] for i in train_all])
 
-    report = detector.evaluate(
-        X[test_all], y_bin[test_all], [y_labels[i] for i in test_all]
-    )
+    report = detector.evaluate(X[test_all], y_bin[test_all], [y_labels[i] for i in test_all])
     assert 0.0 <= report.false_positive_rate <= 1.0
     assert 0.0 <= report.false_negative_rate <= 1.0
     assert report.recall >= 0.6
@@ -40,4 +38,10 @@ def test_fault_detector_trains_evaluates_and_persists(tmp_path: Path) -> None:
     detector.save(model_file)
     loaded = PredictiveFaultDetector.load(model_file)
     pred = loaded.predict_vector(X[test_all[-1]])
-    assert pred.predicted_fault_type in {"normal", "congestion", "link_failure", "node_failure", "anomaly"}
+    assert pred.predicted_fault_type in {
+        "normal",
+        "congestion",
+        "link_failure",
+        "node_failure",
+        "anomaly",
+    }

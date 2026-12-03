@@ -39,7 +39,9 @@ def test_autonomous_recovery_reroutes_and_records_metrics() -> None:
     failures.inject_link_failure("l_r2_r4", step=3)
     recovery.recover(demands, metric=RoutingMetric.CONGESTION_AWARE, step=3, active_failure_count=2)
 
-    kpi = analytics.compute_summary(topo, demands, health.history, failures.events, recovery.history)
+    kpi = analytics.compute_summary(
+        topo, demands, health.history, failures.events, recovery.history
+    )
     assert kpi.mttr_ms is not None and kpi.mttr_ms >= 0.0
     assert kpi.mtbf_steps == 2.0
     assert kpi.recovery_success_rate_pct == 100.0
@@ -47,7 +49,9 @@ def test_autonomous_recovery_reroutes_and_records_metrics() -> None:
 
     # Failing router r3 makes flow_r2_r3 unrecoverable (endpoint down), yielding PARTIAL recovery
     failures.inject_node_failure("r3", step=5)
-    partial_ev = recovery.recover(demands, metric=RoutingMetric.CONGESTION_AWARE, step=5, active_failure_count=3)
+    partial_ev = recovery.recover(
+        demands, metric=RoutingMetric.CONGESTION_AWARE, step=5, active_failure_count=3
+    )
     assert partial_ev.status == RecoveryStatus.PARTIAL
 
 

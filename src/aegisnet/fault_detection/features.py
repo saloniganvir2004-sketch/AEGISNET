@@ -124,7 +124,11 @@ def generate_telemetry_dataset(
             target_link = str(rng.choice(link_ids))
             failures.inject_link_failure(target_link, step=1)
         else:
-            target_node = str(rng.choice(router_ids)) if router_ids else str(rng.choice([n.id for n in topo.list_nodes()]))
+            target_node = (
+                str(rng.choice(router_ids))
+                if router_ids
+                else str(rng.choice([n.id for n in topo.list_nodes()]))
+            )
             failures.inject_node_failure(target_node, step=1)
 
         fault_summary = traffic.allocate_demands(demands, preserve_existing_paths=True)

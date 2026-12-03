@@ -114,7 +114,9 @@ def build_topology_figure(
             textposition="top center",
             marker={
                 "size": 18,
-                "symbol": [role_symbols.get(n.get("node_type", "router"), "circle") for n in node_list],
+                "symbol": [
+                    role_symbols.get(n.get("node_type", "router"), "circle") for n in node_list
+                ],
                 "color": [state_colors.get(n.get("state", "up"), "#0f766e") for n in node_list],
                 "line": {"width": 2, "color": "#0f172a"},
             },
@@ -151,9 +153,29 @@ def build_health_history_figure(history: list[dict[str, Any]]) -> go.Figure:
     loss = [h.get("packet_loss_pct", 0.0) for h in history]
 
     fig = go.Figure()
-    fig.add_trace(go.Scatter(x=steps, y=avail, mode="lines+markers", name="Availability (%)", line={"color": "#16a34a"}))
-    fig.add_trace(go.Scatter(x=steps, y=lat, mode="lines+markers", name="Mean Latency (ms)", line={"color": "#2563eb"}))
-    fig.add_trace(go.Scatter(x=steps, y=loss, mode="lines+markers", name="Packet Loss (%)", line={"color": "#dc2626"}))
+    fig.add_trace(
+        go.Scatter(
+            x=steps,
+            y=avail,
+            mode="lines+markers",
+            name="Availability (%)",
+            line={"color": "#16a34a"},
+        )
+    )
+    fig.add_trace(
+        go.Scatter(
+            x=steps,
+            y=lat,
+            mode="lines+markers",
+            name="Mean Latency (ms)",
+            line={"color": "#2563eb"},
+        )
+    )
+    fig.add_trace(
+        go.Scatter(
+            x=steps, y=loss, mode="lines+markers", name="Packet Loss (%)", line={"color": "#dc2626"}
+        )
+    )
     fig.update_layout(
         title="Observed Telemetry History",
         xaxis_title="Simulation Step",

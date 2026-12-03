@@ -32,9 +32,7 @@ class StructuredFormatter(logging.Formatter):
             return json.dumps(payload, default=str)
 
         ctx_parts = [
-            f"{k}={v}"
-            for k, v in payload.items()
-            if k not in {"ts", "level", "logger", "msg"}
+            f"{k}={v}" for k, v in payload.items() if k not in {"ts", "level", "logger", "msg"}
         ]
         suffix = f" | {' '.join(ctx_parts)}" if ctx_parts else ""
         return f"{payload['ts']} [{payload['level']}] {payload['logger']}: {payload['msg']}{suffix}"

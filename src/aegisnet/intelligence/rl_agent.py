@@ -152,10 +152,16 @@ def train_and_benchmark_rl_agent(
     eval_env = NetworkRoutingEnv(preset_name=preset_name, seed=seed + 1000)
     ppo_metrics = evaluate_policy("PPO (RL)", eval_env, ppo_model=model, n_episodes=n_eval_episodes)
     hop_metrics = evaluate_policy(
-        "Static Shortest-Hop", eval_env, baseline_strategy="shortest_hop", n_episodes=n_eval_episodes
+        "Static Shortest-Hop",
+        eval_env,
+        baseline_strategy="shortest_hop",
+        n_episodes=n_eval_episodes,
     )
     lat_metrics = evaluate_policy(
-        "Dynamic Lowest-Latency", eval_env, baseline_strategy="lowest_latency", n_episodes=n_eval_episodes
+        "Dynamic Lowest-Latency",
+        eval_env,
+        baseline_strategy="lowest_latency",
+        n_episodes=n_eval_episodes,
     )
     cong_metrics = evaluate_policy(
         "Congestion-Aware Heuristic",

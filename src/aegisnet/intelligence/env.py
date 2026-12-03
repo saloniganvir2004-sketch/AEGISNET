@@ -42,7 +42,9 @@ class NetworkRoutingEnv(gym.Env[np.ndarray, int]):
         self.num_links = len(self.link_ids)
 
         # Build candidate paths between endpoint/core pairs
-        endpoints = [n.id for n in self.base_topology.list_nodes() if n.node_type.value == "endpoint"]
+        endpoints = [
+            n.id for n in self.base_topology.list_nodes() if n.node_type.value == "endpoint"
+        ]
         routers = [n.id for n in self.base_topology.list_nodes() if n.node_type.value == "router"]
         self.flow_pairs: list[tuple[str, str]] = []
         if len(endpoints) >= 2:
@@ -122,7 +124,11 @@ class NetworkRoutingEnv(gym.Env[np.ndarray, int]):
             queuing_lat = link.base_latency_ms * (1.0 + (rho * rho) / max(0.02, 1.0 - rho) * 0.5)
             total_lat += queuing_lat
             max_util = max(max_util, proj_util)
-            drop_ratio = max(0.0, 1.0 - (link.bandwidth_mbps / proj_load)) if proj_load > link.bandwidth_mbps else 0.0
+            drop_ratio = (
+                max(0.0, 1.0 - (link.bandwidth_mbps / proj_load))
+                if proj_load > link.bandwidth_mbps
+                else 0.0
+            )
             explicit_loss = link.packet_loss_pct / 100.0
             survival *= max(0.0, 1.0 - drop_ratio) * max(0.0, 1.0 - explicit_loss)
         packet_loss_pct = (1.0 - survival) * 100.0

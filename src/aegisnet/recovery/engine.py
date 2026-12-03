@@ -123,9 +123,15 @@ class AutonomousRecoveryEngine:
         t0 = time.perf_counter()
 
         # Re-evaluate current state preserving existing paths first
-        pre_summary = self.traffic.allocate_demands(demands, metric=metric, preserve_existing_paths=True)
+        pre_summary = self.traffic.allocate_demands(
+            demands, metric=metric, preserve_existing_paths=True
+        )
         pre_health = self.health.evaluate(
-            self.topology, pre_summary, step=step, active_failure_count=active_failure_count, record=False
+            self.topology,
+            pre_summary,
+            step=step,
+            active_failure_count=active_failure_count,
+            record=False,
         )
         impacted = self.detect_impacted_demands(demands)
 
@@ -194,13 +200,21 @@ class AutonomousRecoveryEngine:
                     )
 
         # Final traffic & health validation pass preserving newly selected paths
-        post_summary = self.traffic.allocate_demands(demands, metric=metric, preserve_existing_paths=True)
+        post_summary = self.traffic.allocate_demands(
+            demands, metric=metric, preserve_existing_paths=True
+        )
         post_health = self.health.evaluate(
-            self.topology, post_summary, step=step, active_failure_count=active_failure_count, record=True
+            self.topology,
+            post_summary,
+            step=step,
+            active_failure_count=active_failure_count,
+            record=True,
         )
 
         # Validate loop-freedom and operational integrity of all connected paths
-        loop_free = all(len(d.active_path) == len(set(d.active_path)) for d in demands if d.connected)
+        loop_free = all(
+            len(d.active_path) == len(set(d.active_path)) for d in demands if d.connected
+        )
         validation_passed = loop_free and (len(unrecoverable_ids) == 0)
 
         if len(unrecoverable_ids) == 0:

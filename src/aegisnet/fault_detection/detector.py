@@ -143,7 +143,9 @@ class PredictiveFaultDetector:
                 predicted_type = sup_label
                 confidence = round(sup_conf, 4)
 
-        feat_dict = {name: round(float(val), 4) for name, val in zip(FEATURE_NAMES, x, strict=False)}
+        feat_dict = {
+            name: round(float(val), 4) for name, val in zip(FEATURE_NAMES, x, strict=False)
+        }
         return AnomalyPrediction(
             is_anomaly=is_anomaly,
             anomaly_score=anomaly_score,
@@ -191,7 +193,9 @@ class PredictiveFaultDetector:
 
         return DetectionEvaluationReport(
             accuracy=round(float(accuracy_score(y_binary_test, y_pred_binary)), 4),
-            precision=round(float(precision_score(y_binary_test, y_pred_binary, zero_division=0)), 4),
+            precision=round(
+                float(precision_score(y_binary_test, y_pred_binary, zero_division=0)), 4
+            ),
             recall=round(float(recall_score(y_binary_test, y_pred_binary, zero_division=0)), 4),
             f1_score=round(float(f1_score(y_binary_test, y_pred_binary, zero_division=0)), 4),
             roc_auc=roc,

@@ -172,7 +172,9 @@ class ExperimentRunner:
 
         elif cfg.mode == "digital_twin":
             twin = NetworkDigitalTwin(topo)
-            fault_specs = [TwinFaultSpec.model_validate(f) for f in cfg.parameters.get("twin_faults", [])]
+            fault_specs = [
+                TwinFaultSpec.model_validate(f) for f in cfg.parameters.get("twin_faults", [])
+            ]
             twin_report = twin.simulate_what_if(demands, fault_specs)
             extra_results["digital_twin_report"] = twin_report.model_dump(mode="json")
 
@@ -244,9 +246,7 @@ class ExperimentRunner:
             elif action == "restore_all":
                 failures.restore_all(step=step_num)
                 summary = traffic.allocate_demands(demands, metric=cfg.routing_metric)
-                health.evaluate(
-                    topo, summary, step=step_num, active_failure_count=0, record=True
-                )
+                health.evaluate(topo, summary, step=step_num, active_failure_count=0, record=True)
 
         resilience_summary = analytics.compute_summary(
             topo, demands, health.history, failures.events, recovery.history

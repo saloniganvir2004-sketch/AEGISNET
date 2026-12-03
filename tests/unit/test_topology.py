@@ -24,7 +24,9 @@ from aegisnet.topology import (
 
 def test_add_remove_nodes_and_links() -> None:
     topo = TopologyEngine(name="unit-topo")
-    r1 = topo.add_node(NetworkNode(id="r1", name="R1", node_type=NodeType.ROUTER, ip_address="10.0.0.1/24"))
+    r1 = topo.add_node(
+        NetworkNode(id="r1", name="R1", node_type=NodeType.ROUTER, ip_address="10.0.0.1/24")
+    )
     r2 = topo.add_node(
         NetworkNode(
             id="r2",
@@ -37,7 +39,9 @@ def test_add_remove_nodes_and_links() -> None:
     assert r1.id == "r1"
     assert r2.ipv6_address == "fd00::2/64"
 
-    link = topo.add_link(NetworkLink(id="l12", source="r1", target="r2", bandwidth_mbps=1000.0, base_latency_ms=2.0))
+    link = topo.add_link(
+        NetworkLink(id="l12", source="r1", target="r2", bandwidth_mbps=1000.0, base_latency_ms=2.0)
+    )
     assert link.utilization_pct == 0.0
     assert topo.is_connected() is True
     assert topo.bridges() == ["l12"]

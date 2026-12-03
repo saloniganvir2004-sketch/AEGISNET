@@ -28,12 +28,23 @@ def test_full_api_workflow(tmp_path: Path) -> None:
 
     add_node = client.post(
         "/api/v1/topology/nodes",
-        json={"id": "ep_test", "name": "Test-Endpoint", "node_type": "endpoint", "ip_address": "10.99.1.1/24"},
+        json={
+            "id": "ep_test",
+            "name": "Test-Endpoint",
+            "node_type": "endpoint",
+            "ip_address": "10.99.1.1/24",
+        },
     )
     assert add_node.status_code == 201
     add_link = client.post(
         "/api/v1/topology/links",
-        json={"id": "l_test", "source": "ep_test", "target": "sw1", "bandwidth_mbps": 1000.0, "base_latency_ms": 1.5},
+        json={
+            "id": "l_test",
+            "source": "ep_test",
+            "target": "sw1",
+            "bandwidth_mbps": 1000.0,
+            "base_latency_ms": 1.5,
+        },
     )
     assert add_link.status_code == 201
     assert client.delete("/api/v1/topology/nodes/ep_test").status_code == 200

@@ -86,7 +86,9 @@ class NetworkHealthEngine:
             p95_latency = round(float(np.percentile(latencies, 95)), 3) if latencies else 0.0
             demanded_mbps = round(flow_summary.total_demanded_mbps, 3)
             throughput_mbps = round(flow_summary.total_delivered_mbps, 3)
-            delivery_ratio = round((throughput_mbps / demanded_mbps) * 100.0, 2) if demanded_mbps > 0 else 100.0
+            delivery_ratio = (
+                round((throughput_mbps / demanded_mbps) * 100.0, 2) if demanded_mbps > 0 else 100.0
+            )
             packet_loss_pct = round(100.0 - delivery_ratio, 3)
         else:
             availability_pct = reachable_pairs_pct

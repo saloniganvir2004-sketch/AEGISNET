@@ -7,7 +7,9 @@ from aegisnet.topology import build_mesh_core_topology
 
 def test_dashboard_charts_render_traces() -> None:
     topo = build_mesh_core_topology()
-    fig = build_topology_figure(topo.to_dict(), highlight_path=["ep1", "sw1", "r1", "r2", "sw2", "ep2"])
+    fig = build_topology_figure(
+        topo.to_dict(), highlight_path=["ep1", "sw1", "r1", "r2", "sw2", "ep2"]
+    )
     assert len(fig.data) >= 3
 
     hist_fig = build_health_history_figure(

@@ -196,7 +196,9 @@ def create_app(database_url: str | None = None) -> FastAPI:
 
     @app.post("/api/v1/failures/partition")
     def inject_partition(payload: PartitionRequest) -> dict[str, Any]:
-        event = state.failures.inject_partition(cut_link_ids=payload.cut_link_ids, step=state.step + 1)
+        event = state.failures.inject_partition(
+            cut_link_ids=payload.cut_link_ids, step=state.step + 1
+        )
         state.persist_failure(event)
         health = state.refresh_telemetry(preserve_existing_paths=True)
         return {"event": event.model_dump(mode="json"), "health": health.model_dump(mode="json")}
@@ -261,9 +263,7 @@ def create_app(database_url: str | None = None) -> FastAPI:
         )
         detector.fit_normal(X[normal_idx[:split_n]])
         detector.fit_supervised(X[train_all], [y_labels[i] for i in train_all])
-        report = detector.evaluate(
-            X[test_all], y_bin[test_all], [y_labels[i] for i in test_all]
-        )
+        report = detector.evaluate(X[test_all], y_bin[test_all], [y_labels[i] for i in test_all])
         state.detector = detector
         state.last_detection_report = report
         return {"evaluation": report.model_dump(mode="json")}

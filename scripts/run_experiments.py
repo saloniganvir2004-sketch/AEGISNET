@@ -38,9 +38,7 @@ def main() -> None:
         models_dir=args.models_dir,
     )
     scenarios = runner.list_scenarios()
-    targets = (
-        [s.scenario_id for s in scenarios] if args.scenario == "all" else [args.scenario]
-    )
+    targets = [s.scenario_id for s in scenarios] if args.scenario == "all" else [args.scenario]
 
     for sid in targets:
         outcome = runner.run_scenario(sid, save_result=True)

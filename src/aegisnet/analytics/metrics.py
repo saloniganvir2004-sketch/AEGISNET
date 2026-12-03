@@ -49,7 +49,9 @@ class ResilienceAnalyticsEngine:
             availability = round(float(np.mean([h.availability_pct for h in health_history])), 2)
             loss_pct = round(float(np.mean([h.packet_loss_pct for h in health_history])), 3)
             mean_lat = round(float(np.mean([h.mean_latency_ms for h in health_history])), 3)
-            p95_lat = round(float(np.percentile([h.mean_latency_ms for h in health_history], 95)), 3)
+            p95_lat = round(
+                float(np.percentile([h.mean_latency_ms for h in health_history], 95)), 3
+            )
             throughput = round(float(np.mean([h.throughput_mbps for h in health_history])), 3)
         else:
             availability = round(topology.reachable_pairs_ratio() * 100.0, 2)
@@ -63,12 +65,8 @@ class ResilienceAnalyticsEngine:
             r for r in recovery_events if r.status != RecoveryStatus.NO_ACTION_NEEDED
         ]
         if actionable_recoveries:
-            mttr_ms = round(
-                float(np.mean([r.recovery_time_ms for r in actionable_recoveries])), 4
-            )
-            successes = sum(
-                1 for r in actionable_recoveries if r.status == RecoveryStatus.SUCCESS
-            )
+            mttr_ms = round(float(np.mean([r.recovery_time_ms for r in actionable_recoveries])), 4)
+            successes = sum(1 for r in actionable_recoveries if r.status == RecoveryStatus.SUCCESS)
             recovery_success_rate = round((successes / len(actionable_recoveries)) * 100.0, 2)
             convergence_time_ms = mttr_ms
         else:

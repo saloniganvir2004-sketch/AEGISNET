@@ -29,7 +29,9 @@ def upgrade() -> None:
         sa.PrimaryKeyConstraint("id"),
     )
     op.create_index("ix_failure_events_event_id", "failure_events", ["event_id"], unique=True)
-    op.create_index("ix_failure_events_failure_type", "failure_events", ["failure_type"], unique=False)
+    op.create_index(
+        "ix_failure_events_failure_type", "failure_events", ["failure_type"], unique=False
+    )
 
     op.create_table(
         "recovery_events",
@@ -60,7 +62,9 @@ def upgrade() -> None:
         sa.Column("created_at", sa.DateTime(timezone=True), nullable=False),
         sa.PrimaryKeyConstraint("id"),
     )
-    op.create_index("ix_experiment_runs_scenario_id", "experiment_runs", ["scenario_id"], unique=False)
+    op.create_index(
+        "ix_experiment_runs_scenario_id", "experiment_runs", ["scenario_id"], unique=False
+    )
 
 
 def downgrade() -> None:

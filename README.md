@@ -57,13 +57,12 @@ Detailed design docs are available in [`docs/architecture.md`](docs/architecture
 ### Local Python Environment (macOS Apple Silicon ARM64 / Linux)
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/saloniganvir2004-sketch/AEGISNET.git
 cd AEGISNET
 python3.12 -m venv .venv
 source .venv/bin/activate
-pip install --upgrade pip
-pip install -r requirements/dev.txt
-pip install --no-deps --no-build-isolation -e .
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
 cp .env.example .env
 ```
 

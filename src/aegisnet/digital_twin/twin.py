@@ -174,9 +174,7 @@ class NetworkDigitalTwin:
             down_links = [
                 lnk.id for lnk in fork_topo.list_links() if lnk.state != OperationalState.UP
             ]
-            down_nodes = [
-                n.id for n in fork_topo.list_nodes() if n.state != OperationalState.UP
-            ]
+            down_nodes = [n.id for n in fork_topo.list_nodes() if n.state != OperationalState.UP]
             strategy_results.append(
                 TwinStrategyResult(
                     strategy=strategy,

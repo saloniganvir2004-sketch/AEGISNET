@@ -9,6 +9,7 @@ import httpx
 import pandas as pd
 import plotly.express as px
 import streamlit as st
+
 from dashboard.charts import build_health_history_figure, build_topology_figure
 
 API_BASE_URL = os.getenv("AEGISNET_API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
@@ -109,7 +110,9 @@ def main() -> None:
         c6.metric("Active Failures", failures_payload["active_count"])
 
         highlight = st.session_state.get("highlight_path", None)
-        st.plotly_chart(build_topology_figure(topology_dict, highlight_path=highlight), use_container_width=True)
+        st.plotly_chart(
+            build_topology_figure(topology_dict, highlight_path=highlight), use_container_width=True
+        )
 
         col_a, col_b = st.columns(2)
         with col_a:
@@ -128,7 +131,18 @@ def main() -> None:
             demands_df = pd.DataFrame(topo_payload.get("demands", []))
             if not demands_df.empty:
                 st.dataframe(
-                    demands_df[["id", "source", "target", "demand_mbps", "delivered_mbps", "latency_ms", "packet_loss_pct", "connected"]],
+                    demands_df[
+                        [
+                            "id",
+                            "source",
+                            "target",
+                            "demand_mbps",
+                            "delivered_mbps",
+                            "latency_ms",
+                            "packet_loss_pct",
+                            "connected",
+                        ]
+                    ],
                     use_container_width=True,
                 )
 
@@ -138,7 +152,19 @@ def main() -> None:
         nodes_df = pd.DataFrame(topology_dict["nodes"])
         if not nodes_df.empty:
             st.dataframe(
-                nodes_df[["id", "name", "node_type", "ip_address", "ipv6_address", "asn", "zone", "capacity_gbps", "state"]],
+                nodes_df[
+                    [
+                        "id",
+                        "name",
+                        "node_type",
+                        "ip_address",
+                        "ipv6_address",
+                        "asn",
+                        "zone",
+                        "capacity_gbps",
+                        "state",
+                    ]
+                ],
                 use_container_width=True,
             )
 
@@ -213,7 +239,9 @@ def main() -> None:
                         }
                     )
                 else:
-                    rows.append({"algorithm": alg, "path": cmp_res.get("errors", {}).get(alg, "No Path")})
+                    rows.append(
+                        {"algorithm": alg, "path": cmp_res.get("errors", {}).get(alg, "No Path")}
+                    )
             st.dataframe(pd.DataFrame(rows), use_container_width=True)
 
         st.subheader("Node Forwarding Table (FIB)")
@@ -246,7 +274,9 @@ def main() -> None:
 
         with fc3:
             cong_link = st.selectbox("Congestion Target Link", link_ids, key="cong_link_sel")
-            cong_load = st.number_input("Injected Load (Mbps)", min_value=100.0, max_value=3000.0, value=950.0)
+            cong_load = st.number_input(
+                "Injected Load (Mbps)", min_value=100.0, max_value=3000.0, value=950.0
+            )
             if st.button("Inject Link Congestion", use_container_width=True):
                 try:
                     api_post(
@@ -305,7 +335,9 @@ def main() -> None:
         ac1, ac2, ac3 = st.columns(3)
         n_norm = ac1.number_input("Normal Samples", min_value=30, max_value=500, value=160)
         n_fault = ac2.number_input("Fault Samples", min_value=30, max_value=500, value=100)
-        contam = ac3.slider("Isolation Forest Contamination", min_value=0.02, max_value=0.25, value=0.08)
+        contam = ac3.slider(
+            "Isolation Forest Contamination", min_value=0.02, max_value=0.25, value=0.08
+        )
         if st.button("Train & Evaluate Fault Detector"):
             res = api_post(
                 "/api/v1/fault-detection/train",
@@ -346,7 +378,9 @@ def main() -> None:
             "Target Entity",
             node_ids if twin_type == "node_down" else link_ids,
         )
-        traffic_scale = dt3.slider("Traffic Load Multiplier", min_value=0.5, max_value=2.5, value=1.0, step=0.1)
+        traffic_scale = dt3.slider(
+            "Traffic Load Multiplier", min_value=0.5, max_value=2.5, value=1.0, step=0.1
+        )
         if st.button("Run Isolated Digital Twin Simulation", type="primary"):
             twin_res = api_post(
                 "/api/v1/digital-twin/simulate",
@@ -382,7 +416,9 @@ def main() -> None:
         if st.button("Execute Selected Experiment"):
             with st.spinner(f"Running {chosen['scenario_id']}..."):
                 outcome = api_post(f"/api/v1/experiments/run/{chosen['scenario_id']}")
-            st.success(f"Completed `{outcome['scenario_id']}`. Saved to `{outcome.get('result_file')}`.")
+            st.success(
+                f"Completed `{outcome['scenario_id']}`. Saved to `{outcome.get('result_file')}`."
+            )
             if outcome.get("resilience_metrics"):
                 st.json(outcome["resilience_metrics"])
             if outcome.get("extra_results"):
@@ -400,11 +436,15 @@ def main() -> None:
         k1.metric("Availability", f"{analytics_payload['availability_pct']:.2f}%")
         k2.metric(
             "MTTR",
-            f"{analytics_payload['mttr_ms']:.3f} ms" if analytics_payload["mttr_ms"] is not None else "N/A",
+            f"{analytics_payload['mttr_ms']:.3f} ms"
+            if analytics_payload["mttr_ms"] is not None
+            else "N/A",
         )
         k3.metric(
             "MTBF (steps)",
-            f"{analytics_payload['mtbf_steps']:.2f}" if analytics_payload["mtbf_steps"] is not None else "N/A",
+            f"{analytics_payload['mtbf_steps']:.2f}"
+            if analytics_payload["mtbf_steps"] is not None
+            else "N/A",
         )
         k4.metric(
             "Recovery Success Rate",

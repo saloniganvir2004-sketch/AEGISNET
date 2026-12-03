@@ -46,7 +46,9 @@ def test_node_failure_congestion_and_partition() -> None:
     demands = build_default_demands(topo)
 
     # Inject congestion on l_r1_r2
-    cong_ev = failures.inject_congestion("l_r1_r2", injected_load_mbps=950.0, extra_latency_ms=30.0, extra_loss_pct=4.0, step=1)
+    cong_ev = failures.inject_congestion(
+        "l_r1_r2", injected_load_mbps=950.0, extra_latency_ms=30.0, extra_loss_pct=4.0, step=1
+    )
     assert cong_ev.active is True
     failures.clear_congestion("l_r1_r2", step=2)
     assert cong_ev.active is False

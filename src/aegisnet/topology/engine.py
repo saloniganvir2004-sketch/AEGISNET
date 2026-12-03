@@ -165,11 +165,7 @@ class TopologyEngine:
             if node.state != OperationalState.DOWN:
                 g.add_node(node_id, model=node)
         for link in self._links.values():
-            if (
-                link.state != OperationalState.DOWN
-                and link.source in g
-                and link.target in g
-            ):
+            if link.state != OperationalState.DOWN and link.source in g and link.target in g:
                 g.add_edge(link.source, link.target, link_id=link.id, link=link)
         return g
 
@@ -215,7 +211,11 @@ class TopologyEngine:
         """Compute the fraction of all unordered node pairs that can currently communicate."""
         n = len(self._nodes)
         if n < 2:
-            return 1.0 if n == 1 and next(iter(self._nodes.values())).state != OperationalState.DOWN else 0.0
+            return (
+                1.0
+                if n == 1 and next(iter(self._nodes.values())).state != OperationalState.DOWN
+                else 0.0
+            )
         total_pairs = n * (n - 1) // 2
         g = self.active_graph()
         reachable_pairs = 0

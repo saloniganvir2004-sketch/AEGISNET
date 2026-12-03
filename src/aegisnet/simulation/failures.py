@@ -60,7 +60,9 @@ class FailureSimulator:
             injected_step=step,
         )
         self.events.append(event)
-        logger.warning("Injected link failure", extra={"context": {"link_id": link_id, "step": step}})
+        logger.warning(
+            "Injected link failure", extra={"context": {"link_id": link_id, "step": step}}
+        )
         return event
 
     def restore_link(self, link_id: str, step: int = 0) -> FailureEvent | None:
@@ -97,7 +99,9 @@ class FailureSimulator:
             metadata={"incident_link_count": len(incident_links)},
         )
         self.events.append(event)
-        logger.warning("Injected node failure", extra={"context": {"node_id": node_id, "step": step}})
+        logger.warning(
+            "Injected node failure", extra={"context": {"node_id": node_id, "step": step}}
+        )
         return event
 
     def restore_node(self, node_id: str, step: int = 0) -> FailureEvent | None:
@@ -110,7 +114,11 @@ class FailureSimulator:
                     self.topology.update_link_state(link.id, OperationalState.UP)
         resolved_event: FailureEvent | None = None
         for event in reversed(self.events):
-            if event.active and event.failure_type == FailureType.NODE_DOWN and node_id in event.target_ids:
+            if (
+                event.active
+                and event.failure_type == FailureType.NODE_DOWN
+                and node_id in event.target_ids
+            ):
                 event.active = False
                 event.resolved_at = datetime.now(UTC)
                 event.resolved_step = step
@@ -172,7 +180,11 @@ class FailureSimulator:
             self.topology.update_link_state(link_id, prev_state)
         resolved_event: FailureEvent | None = None
         for event in reversed(self.events):
-            if event.active and event.failure_type == FailureType.CONGESTION and link_id in event.target_ids:
+            if (
+                event.active
+                and event.failure_type == FailureType.CONGESTION
+                and link_id in event.target_ids
+            ):
                 event.active = False
                 event.resolved_at = datetime.now(UTC)
                 event.resolved_step = step

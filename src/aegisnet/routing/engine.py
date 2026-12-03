@@ -69,7 +69,11 @@ class RoutingEngine:
             link = data["link"]
             data["weight"] = compute_link_weight(link, metric, self.weights)
             # Include node processing delay for latency-sensitive metrics
-            if metric in {RoutingMetric.LATENCY, RoutingMetric.COMPOSITE, RoutingMetric.CONGESTION_AWARE}:
+            if metric in {
+                RoutingMetric.LATENCY,
+                RoutingMetric.COMPOSITE,
+                RoutingMetric.CONGESTION_AWARE,
+            }:
                 proc_u = self.topology.get_node(u).processing_delay_ms
                 proc_v = self.topology.get_node(v).processing_delay_ms
                 data["weight"] += (proc_u + proc_v) * 0.05
@@ -162,9 +166,7 @@ class RoutingEngine:
 
         g = self._weighted_graph(metric)
         if not nx.has_path(g, source, target):
-            raise NoPathAvailableError(
-                f"No active path between '{source}' and '{target}'."
-            )
+            raise NoPathAvailableError(f"No active path between '{source}' and '{target}'.")
         path = nx.shortest_path(g, source=source, target=target, weight="weight")
         return self.compute_path_stats(list(path), metric=metric)
 
