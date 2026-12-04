@@ -2,6 +2,13 @@
 
 AEGISNET is an engineering platform for modeling distributed network topologies, simulating faults and congestion, computing multi-metric routing decisions, executing closed-loop autonomous recovery, evaluating ML anomaly detection and RL routing policies, and running isolated Digital Twin simulations.
 
+## Project Creator
+
+**Created and developed by Saloni Ganvir**
+GitHub: [saloniganvir2004-sketch](https://github.com/saloniganvir2004-sketch)
+
+
+
 ---
 
 ## 1. Problem Statement & Engineering Objectives

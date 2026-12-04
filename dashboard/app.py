@@ -10,6 +10,13 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 from dashboard.charts import build_health_history_figure, build_topology_figure
 
 API_BASE_URL = os.getenv("AEGISNET_API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
